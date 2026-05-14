@@ -7,6 +7,8 @@ interface CssExports {
   'qualityProfileId': string;
   'rootFolderPath': string;
   'tags': string;
+  'tagExisting': string;
+  
 }
 export const cssExports: CssExports;
 export default cssExports;
