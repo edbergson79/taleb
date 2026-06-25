@@ -29,7 +29,7 @@ namespace NzbDrone.Core.Tv
         Dictionary<int, List<int>> GetAllSeriesTags();
         List<Series> AllForTag(int tagId);
         Dictionary<int, int> GetAllSeriesQualityProfiles();
-        Series UpdateSeries(Series series, bool updateEpisodesToMatchSeason = true, bool publishUpdatedEvent = true);
+        Series UpdateSeries(Series series, bool updateEpisodesToMatchSeason = true, bool publishUpdatedEvent = true, bool episodesMonitoredChanged = false);
         List<Series> UpdateSeries(List<Series> series, bool useExistingRelativeFolder);
         bool SeriesPathExists(string folder);
         void RemoveAddOptions(Series series);
@@ -200,11 +200,11 @@ namespace NzbDrone.Core.Tv
 
         // updateEpisodesToMatchSeason is an override for EpisodeMonitoredService to use so a change via Season pass doesn't get nuked by the seasons loop.
         // TODO: Remove when seasons are split from series (or we come up with a better way to address this)
-        public Series UpdateSeries(Series series, bool updateEpisodesToMatchSeason = true, bool publishUpdatedEvent = true)
+        public Series UpdateSeries(Series series, bool updateEpisodesToMatchSeason = true, bool publishUpdatedEvent = true, bool episodesMonitoredChanged = false)
         {
             var storedSeries = GetSeries(series.Id);
 
-            var episodeMonitoredChanged = false;
+            var episodeMonitoredChanged = episodesMonitoredChanged;
 
             if (updateEpisodesToMatchSeason)
             {

@@ -63,6 +63,7 @@ function Calendar() {
     };
 
     registerPagePopulator(repopulate, [
+      'seriesUpdated',
       'episodeFileUpdated',
       'episodeFileDeleted',
     ]);
