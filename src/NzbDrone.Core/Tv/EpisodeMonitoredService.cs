@@ -87,7 +87,7 @@ namespace NzbDrone.Core.Tv
                 }
             }
 
-            _seriesService.UpdateSeries(series, false);
+            _seriesService.UpdateSeries(series, false, episodesMonitoredChanged: true);
         }
 
         private void LegacySetEpisodeMonitoredStatus(Series series, MonitoringOptions monitoringOptions)
@@ -146,7 +146,7 @@ namespace NzbDrone.Core.Tv
 
             _episodeService.UpdateEpisodes(episodes);
 
-            _seriesService.UpdateSeries(series, false);
+            _seriesService.UpdateSeries(series, false, episodesMonitoredChanged: true);
         }
 
         private void ToggleEpisodesMonitoredState(IEnumerable<Episode> episodes, bool monitored)
